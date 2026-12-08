@@ -17,6 +17,23 @@ export interface Hackathon {
 
 const hackathons: Hackathon[] = [
   {
+    id: "ethglobal-mumbai-2026",
+    name: "ETHGlobal Mumbai 2026",
+    year: 2026,
+    track: "Post-Quantum, Privacy, Zero-Knowledge",
+    team: "",
+    project: "Topi",
+    place: "",
+    description:
+      "Post-quantum private payments on Ethereum built on EIP-8141 frame transactions without elliptic curves or pairings. Combines Spartan-WHIR zero-knowledge spend proofs with leanVM recursion, leanSPHINCS hash-based signatures, an X-Wing KEM-Sphinx mixnet, an ERC-8421 privacy mempool, and a Lean 4 formal verification model.",
+    link: "https://github.com/Naveen-6087/topi",
+    showcase: "https://ethglobal.com/showcase/topi-sz3a9",
+    contributors: ["Vishal Prabhu", "Naveen V"],
+    certificateLinks: [
+      "https://drive.google.com/file/d/147r1SeAa39SqcLShgUh6OtMG64DfvXBa/view?usp=sharing",
+    ],
+  },
+  {
     id: "agentic-markets-2026",
     name: "ETHGlobal Agentic Markets",
     year: 2026,

@@ -46,6 +46,21 @@ export const projects = [
     ],
   },
   {
+    id: "whatsapp-audio-stickers",
+    title: "Reel to Sticker — WhatsApp Sound Stickers from Instagram Reels",
+    url: "https://github.com/Vishal-770/whatsapp-audio-stickers",
+    description:
+      "A Chromium extension that turns 1–10 seconds of an Instagram Reel or video post into an animated WhatsApp sticker with sound. Features interactive waveform trimming, client-side 512×512 WebP and mono Ogg Opus export, and direct sending to WhatsApp Web with zero backend dependencies.",
+    tags: [
+      "Chromium Extension",
+      "JavaScript",
+      "WebP",
+      "Ogg Opus",
+      "WhatsApp Web",
+      "Media Processing",
+    ],
+  },
+  {
     id: "arca",
     title: "Arca Protocol — USDC-native Membership Infrastructure",
     url: "https://github.com/Vishal-770/arca",

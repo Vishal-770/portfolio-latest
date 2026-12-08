@@ -93,10 +93,10 @@ const hackathons: Hackathon[] = [
   },
   {
     id: "eth-online-2025",
-    name: "ETH Online",
+    name: "ETHONLINE 2025",
     year: 2025,
     track: "Envio, Hedera",
-    team: "Git Pusher",
+    team: "",
     project: "Meme Sentinels",
     place: "Top 15%",
     description:

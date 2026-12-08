@@ -17,6 +17,24 @@ export interface Hackathon {
 
 const hackathons: Hackathon[] = [
   {
+    id: "agentic-markets-2026",
+    name: "ETHGlobal Agentic Markets",
+    year: 2026,
+    track: "AI Agents, Account Abstraction, MPC",
+    team: "",
+    project: "Writarc",
+    place: "",
+    description:
+      "Writarc is a governed workflow orchestration platform for AI agents that separates off-chain reasoning from on-chain financial authority. Features a visual DAG studio and deterministic compiler (19 node types), an MCP bridge (@writarc/agent-connector) for Claude Code and Codex, and Bloxchain governance with WorkflowVault spending caps, EIP-712 approvals, and 2-of-2 DKLs23 MPC threshold signing on Base Sepolia.",
+    link: "https://github.com/Vishal-770/writarc",
+    showcase: "https://ethglobal.com/showcase/writarc-ztv4g",
+    npm: "https://www.npmjs.com/package/@writarc/agent-connector",
+    contributors: ["Vishal Prabhu"],
+    certificateLinks: [
+      "https://drive.google.com/file/d/1HhKhok-aXrZrooUMtNM4dcyC450fSYDW/view?usp=sharing",
+    ],
+  },
+  {
     id: "arc-night-2026",
     name: "Arc Night",
     year: 2026,

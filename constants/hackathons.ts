@@ -17,6 +17,23 @@ export interface Hackathon {
 
 const hackathons: Hackathon[] = [
   {
+    id: "eth-online-2026",
+    name: "ETHONLINE 2026",
+    year: 2026,
+    track: "Circle CCTP, USDC, Cross-Chain Payments",
+    team: "",
+    project: "Arca",
+    place: "",
+    description:
+      "Production-grade, USDC-native cross-chain membership and subscription infrastructure for Web3. Features USDC-as-gas on Arc blockchain, native Circle CCTP bridging, Circle Programmable Wallets, and EIP-712 recurring payments with sub-second finality.",
+    link: "https://github.com/Vishal-770/arca",
+    showcase: "https://ethglobal.com/showcase/arca-kw3zh",
+    contributors: ["Vishal Prabhu"],
+    certificateLinks: [
+      "https://drive.google.com/file/d/1lfY9mnHe-CtwlGfJZwC760JHSB0kLPHX/view?usp=sharing",
+    ],
+  },
+  {
     id: "ethglobal-mumbai-2026",
     name: "ETHGlobal Mumbai 2026",
     year: 2026,

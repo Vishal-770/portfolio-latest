@@ -14,6 +14,7 @@ export function SkillsCard() {
       "React.js",
       "Next.js",
       "Axum",
+      "Tokio",
       "Nest.js",
       "Node.js",
       "Express.js",

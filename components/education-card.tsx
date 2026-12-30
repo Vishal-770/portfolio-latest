@@ -1,4 +1,4 @@
-import { GraduationCap, Calendar, Award, BookOpen, MapPin } from "lucide-react";
+import { Calendar, Award, BookOpen, MapPin } from "lucide-react";
 
 interface Education {
   id: number;
@@ -30,61 +30,53 @@ export function EducationCard() {
   ];
 
   return (
-    <article className="py-2">
-      <div className="flex items-center gap-1 text-xs text-muted-foreground mb-1.5">
-        <span className="text-primary font-medium">portfolio</span>
-        <span className="text-border/50">›</span>
-        <span>education</span>
+    <section>
+      <div className="flex items-center justify-between mb-1">
+        <h2 className="text-base font-semibold text-foreground">Education</h2>
       </div>
-
-      <div className="flex items-center gap-2 mb-4">
-        <GraduationCap className="w-4 h-4 text-primary" />
-        <h2 className="text-base font-semibold text-primary">Education</h2>
-      </div>
+      <div className="h-px bg-border/50 mb-4" />
 
       <div className="space-y-4">
         {education.map((edu, index) => (
           <div
             key={edu.id}
-            className={`relative pl-6 ${index !== education.length - 1
-                ? "pb-4 border-b border-border/30"
-                : ""
-              }`}
+            className={`relative pl-5 border-l border-border/70 ml-1 ${
+              index !== education.length - 1 ? "pb-4" : ""
+            }`}
           >
             {/* Timeline dot */}
             <div
-              className={`absolute left-0 top-1 w-3 h-3 rounded-full border-2 ${edu.current
-                  ? "bg-primary border-primary animate-pulse"
-                  : "bg-muted border-border"
-                }`}
+              className={`absolute -left-[5px] top-1.5 w-2 h-2 rounded-full ring-4 ring-background ${
+                edu.current ? "bg-primary" : "bg-muted-foreground/40"
+              }`}
             />
 
-            <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+            <div className="flex flex-wrap items-start justify-between gap-2 mb-1.5">
               <div>
-                <h3 className="text-sm font-semibold text-foreground">
+                <h3 className="text-sm font-medium text-foreground">
                   {edu.degree} in {edu.field}
                 </h3>
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
-                  <BookOpen className="w-3 h-3" />
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
+                  <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
                   <span className="font-medium text-foreground/80">
                     {edu.institution}
                   </span>
                 </div>
               </div>
               {edu.gpa && (
-                <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-600 border border-green-500/20 font-medium">
-                  GPA: {edu.gpa}
+                <span className="text-xs px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-medium tabular-nums">
+                  GPA {edu.gpa}
                 </span>
               )}
             </div>
 
-            <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mb-2">
-              <div className="flex items-center gap-1">
-                <Calendar className="w-3 h-3" />
+            <div className="flex flex-wrap gap-3 text-xs text-muted-foreground tabular-nums">
+              <div className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>{edu.duration}</span>
               </div>
-              <div className="flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
+              <div className="flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
                 <span>{edu.location}</span>
               </div>
             </div>
@@ -129,6 +121,6 @@ export function EducationCard() {
           </div>
         ))}
       </div>
-    </article>
+    </section>
   );
 }

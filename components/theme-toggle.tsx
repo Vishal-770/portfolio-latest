@@ -12,22 +12,23 @@ export function ThemeToggle() {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted) return <div className="w-9 h-9" aria-hidden="true" />;
 
   const resolvedTheme = theme === "system" ? systemTheme : theme;
   const isDark = resolvedTheme === "dark";
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="p-2 hover:bg-[#f5f5f5] dark:hover:bg-[#2d2d2d] rounded-full text-[#616161] dark:text-[#a0a0a0] hover:text-[#1a1a1a] dark:hover:text-white transition-colors"
+      className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       {isDark ? (
-        <Sun className="w-5 h-5" strokeWidth={1.5} />
+        <Sun className="w-4 h-4" strokeWidth={1.5} />
       ) : (
-        <Moon className="w-5 h-5" strokeWidth={1.5} />
+        <Moon className="w-4 h-4" strokeWidth={1.5} />
       )}
     </button>
   );

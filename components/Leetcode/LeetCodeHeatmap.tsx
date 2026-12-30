@@ -20,12 +20,12 @@ export default function LeetCodeHeatmap({
   const totalCells = weeks * days;
 
   const placeholder = Array.from({ length: totalCells }).map(
-    () => "bg-[#3e3e3e20]"
+    () => "bg-muted/70 dark:bg-muted/40"
   );
 
   if (isLoading || !data) {
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto scrollbar-hide">
         <div
           className="grid gap-[3px] pt-4"
           style={{
@@ -34,7 +34,7 @@ export default function LeetCodeHeatmap({
           }}
         >
           {placeholder.map((c, i) => (
-            <div key={i} className={`aspect-square rounded-[1px] ${c}`} />
+            <div key={i} className={`aspect-square rounded-[2px] ${c}`} />
           ))}
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function LeetCodeHeatmap({
   if (tsKeys.length === 0) {
     // nothing to render, fallback to placeholder
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto scrollbar-hide">
         <div
           className="grid gap-[3px] pt-4"
           style={{
@@ -61,7 +61,7 @@ export default function LeetCodeHeatmap({
           }}
         >
           {placeholder.map((c, i) => (
-            <div key={i} className={`aspect-square rounded-[1px] ${c}`} />
+            <div key={i} className={`aspect-square rounded-[2px] ${c}`} />
           ))}
         </div>
       </div>
@@ -84,10 +84,10 @@ export default function LeetCodeHeatmap({
   }
 
   const colorFor = (count: number) => {
-    if (count >= 6) return "bg-[#2cbb5d]";
-    if (count >= 3) return "bg-[#1e8b41]";
-    if (count >= 1) return "bg-[#005a23]";
-    return "bg-[#3e3e3e20]";
+    if (count >= 6) return "bg-emerald-500/90";
+    if (count >= 3) return "bg-emerald-500/55";
+    if (count >= 1) return "bg-emerald-500/25";
+    return "bg-muted/70 dark:bg-muted/40";
   };
 
   // Now build columns: each column is `days` vertical cells
@@ -98,7 +98,7 @@ export default function LeetCodeHeatmap({
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto scrollbar-hide">
       <div
         className="grid gap-[3px] pt-4"
         style={{
@@ -111,7 +111,7 @@ export default function LeetCodeHeatmap({
             {col.map((v, di) => (
               <div
                 key={di}
-                className={`aspect-square rounded-[1px] ${colorFor(v)}`}
+                className={`aspect-square rounded-[2px] ${colorFor(v)}`}
               />
             ))}
           </div>

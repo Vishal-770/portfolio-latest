@@ -37,7 +37,7 @@ export function ProjectCard({
   }, [description, isExpanded]);
 
   return (
-    <div className="group py-4 border-b border-border/40 last:border-0 transition-colors duration-150">
+    <div className="group py-4 border-b border-border/50 last:border-0 transition-colors duration-150">
       {/* URL breadcrumb */}
       <p className="text-xs text-muted-foreground mb-1 truncate">
         {url.replace("https://", "")}
@@ -48,7 +48,7 @@ export function ProjectCard({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block text-[15px] font-normal text-primary hover:underline underline-offset-2 decoration-primary/50 mb-1.5 leading-snug"
+        className="inline-block text-[15px] font-medium text-primary hover:underline underline-offset-2 decoration-primary/50 mb-1.5 leading-snug"
       >
         {title}
       </a>
@@ -63,8 +63,9 @@ export function ProjectCard({
       
       {canExpand && (
         <button
+          type="button"
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-xs text-primary hover:underline mb-2 block focus:outline-none"
+          className="text-xs text-primary hover:underline mb-2 block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           {isExpanded ? "Read less" : "Read more"}
         </button>
@@ -75,7 +76,7 @@ export function ProjectCard({
         {tags.map((tag) => (
           <span
             key={tag}
-            className="text-[11px] text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-sm"
+            className="text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-sm"
           >
             {tag}
           </span>

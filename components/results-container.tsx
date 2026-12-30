@@ -10,72 +10,54 @@ import { SocialsCard } from "./socials-card";
 import GitHubCard from "./github-card";
 import { AboutCard } from "./about-card";
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-3 mb-3">
-      <h2 className="text-sm font-medium text-muted-foreground whitespace-nowrap">
-        {children}
-      </h2>
-      <div className="h-px bg-border/40 flex-1" />
-    </div>
-  );
-}
-
 export function ResultsContainer({
   activeTab = "all",
+  searchQuery = "",
 }: {
   activeTab?: string;
+  searchQuery?: string;
 }) {
   const show = (id: string) => activeTab === "all" || activeTab === id;
 
   return (
-    <div className="space-y-6">
-      {/* 1️⃣ About */}
+    <div className="space-y-8">
+      {/* 1. About */}
       {show("about") && <AboutCard />}
 
-      {/* 2️⃣ Skills */}
+      {/* 2. Skills */}
       {show("skills") && <SkillsCard />}
 
-      {/* 3️⃣ Work Experience */}
+      {/* 3. Work Experience */}
       {show("experience") && <ExperienceCard />}
 
-      {/* 4️⃣ Open Source */}
-      {show("opensource") && <OpenSourceCard activeTab={activeTab} />}
-
-      {/* 5️⃣ Projects */}
-      {show("projects") && <ProjectsCard activeTab={activeTab} />}
-
-      {/* 6️⃣ GitHub */}
-      {show("github") && (
-        <section>
-          <SectionTitle>GitHub Activity</SectionTitle>
-          <GitHubCard />
-        </section>
+      {/* 4. Open Source */}
+      {show("opensource") && (
+        <OpenSourceCard activeTab={activeTab} searchQuery={searchQuery} />
       )}
 
-      {/* 7️⃣ Hackathons */}
-      {show("hackathons") && <HackathonsCard activeTab={activeTab} />}
+      {/* 5. Projects */}
+      {show("projects") && (
+        <ProjectsCard activeTab={activeTab} searchQuery={searchQuery} />
+      )}
 
-      {/* 6️⃣ Education */}
+      {/* 6. GitHub */}
+      {show("github") && <GitHubCard />}
+
+      {/* 7. Hackathons */}
+      {show("hackathons") && (
+        <HackathonsCard activeTab={activeTab} searchQuery={searchQuery} />
+      )}
+
+      {/* 8. Education */}
       {show("education") && <EducationCard />}
 
-      {/* 7️⃣ LeetCode */}
-      {show("leetcode") && (
-        <section>
-          <SectionTitle>LeetCode</SectionTitle>
-          <WrappedLeetCodeCard />
-        </section>
-      )}
+      {/* 9. LeetCode */}
+      {show("leetcode") && <WrappedLeetCodeCard />}
 
-      {/* 8️⃣ GeeksforGeeks */}
-      {show("gfg") && (
-        <section>
-          <SectionTitle>GeeksforGeeks</SectionTitle>
-          <WrappedGFGCard />
-        </section>
-      )}
+      {/* 10. GeeksforGeeks */}
+      {show("gfg") && <WrappedGFGCard />}
 
-      {/* 9️⃣ Socials */}
+      {/* 11. Socials */}
       {show("socials") && <SocialsCard />}
     </div>
   );

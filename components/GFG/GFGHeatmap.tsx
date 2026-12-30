@@ -20,12 +20,12 @@ export default function GFGHeatmap({
   const totalCells = weeks * days;
 
   const placeholder = Array.from({ length: totalCells }).map(
-    () => "bg-[#3e3e3e20]"
+    () => "bg-muted/70 dark:bg-muted/40"
   );
 
   if (isLoading || !data) {
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto scrollbar-hide">
         <div
           className="grid gap-[3px] pt-4"
           style={{
@@ -34,7 +34,7 @@ export default function GFGHeatmap({
           }}
         >
           {placeholder.map((c, i) => (
-            <div key={i} className={`aspect-square rounded-[1px] ${c}`} />
+            <div key={i} className={`aspect-square rounded-[2px] ${c}`} />
           ))}
         </div>
       </div>
@@ -49,7 +49,7 @@ export default function GFGHeatmap({
   const tsKeys = Object.keys(calMap).map((s) => Number(s));
   if (tsKeys.length === 0) {
     return (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto scrollbar-hide">
         <div
           className="grid gap-[3px] pt-4"
           style={{
@@ -58,7 +58,7 @@ export default function GFGHeatmap({
           }}
         >
           {placeholder.map((c, i) => (
-            <div key={i} className={`aspect-square rounded-[1px] ${c}`} />
+            <div key={i} className={`aspect-square rounded-[2px] ${c}`} />
           ))}
         </div>
       </div>
@@ -93,10 +93,10 @@ export default function GFGHeatmap({
   }
 
   const colorFor = (count: number) => {
-    if (count >= 5) return "bg-[#1b5e20]";
-    if (count >= 3) return "bg-[#2f8d46]";
-    if (count >= 1) return "bg-[#4caf50]";
-    return "bg-[#3e3e3e20]";
+    if (count >= 5) return "bg-emerald-500/90";
+    if (count >= 3) return "bg-emerald-500/55";
+    if (count >= 1) return "bg-emerald-500/25";
+    return "bg-muted/70 dark:bg-muted/40";
   };
 
   // Now build columns: each column is `days` vertical cells
@@ -107,7 +107,7 @@ export default function GFGHeatmap({
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto scrollbar-hide">
       <div
         className="grid gap-[3px] pt-4"
         style={{
@@ -121,7 +121,7 @@ export default function GFGHeatmap({
               <div
                 key={di}
                 title={v > 0 ? `${v} submissions` : undefined}
-                className={`aspect-square rounded-[1px] ${colorFor(v)}`}
+                className={`aspect-square rounded-[2px] ${colorFor(v)}`}
               />
             ))}
           </div>

@@ -24,7 +24,7 @@ const tabs = [
 
 export function TabNavigation({ activeTab, onChange }: TabNavigationProps) {
   return (
-    <div className="sticky top-14 z-40 bg-white dark:bg-card border-b border-border/50">
+    <div className="sticky top-14 z-40 bg-background/95 backdrop-blur-xs border-b border-border/60">
       <div className="max-w-7xl mx-auto">
         <nav className="flex items-center gap-1 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-4 sm:px-6 lg:px-8">
           {tabs.map((tab) => (
@@ -33,15 +33,15 @@ export function TabNavigation({ activeTab, onChange }: TabNavigationProps) {
               onClick={() => onChange(tab.id)}
               type="button"
               aria-pressed={activeTab === tab.id}
-              className={`relative px-4 py-3 text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
+              className={`relative px-3 py-3 text-sm font-medium transition-colors duration-150 whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "text-[#0078d4] dark:text-[#4fc3f7]"
-                  : "text-[#616161] dark:text-[#a0a0a0] hover:text-[#1a1a1a] dark:hover:text-white hover:bg-[#f5f5f5] dark:hover:bg-[#2a2a2a] rounded-md"
+                  ? "text-primary"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md"
               }`}
             >
               {tab.label}
               {activeTab === tab.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0078d4] dark:bg-[#4fc3f7]" />
+                <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-primary" />
               )}
             </button>
           ))}

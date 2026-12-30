@@ -4,19 +4,18 @@ import { experiences } from "@/constants/experiences";
 
 export function ExperienceCard() {
   return (
-    <article className="py-2">
-      {/* Section Header (Breadcrumb Style) */}
-      <div className="flex items-center gap-1 text-xs text-muted-foreground mb-1">
-        <span className="text-primary font-medium">portfolio</span>
-        <span className="text-border/50">›</span>
-        <span>work-experience</span>
+    <section>
+      <div className="flex items-center justify-between mb-1">
+        <h2 className="text-base font-semibold text-foreground">
+          Work Experience
+        </h2>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {experiences.length} roles
+        </span>
       </div>
+      <div className="h-px bg-border/50 mb-4" />
 
-      <h2 className="text-lg font-semibold text-primary mb-4">
-        Work Experience
-      </h2>
-
-      <div className="space-y-8">
+      <div className="space-y-6">
         {experiences.map((exp) => (
           <div key={exp.id} className="group">
             {/* Breadcrumb */}
@@ -25,45 +24,45 @@ export function ExperienceCard() {
             </p>
 
             {/* Company Title */}
-            <h3 className="inline-block text-[15px] font-semibold text-primary mb-1.5 leading-snug">
+            <h3 className="inline-block text-[15px] font-medium text-primary mb-1 leading-snug">
               {exp.company}
             </h3>
 
             {/* Overall Meta (Location, Duration, Skills) */}
-            <div className="text-[11px] text-muted-foreground mb-3.5 flex flex-wrap items-center gap-1.5 font-medium">
-              <span>{exp.duration}</span>
-              <span>•</span>
+            <div className="text-xs text-muted-foreground mb-3 flex flex-wrap items-center gap-1.5">
+              <span className="tabular-nums">{exp.duration}</span>
+              <span aria-hidden="true">·</span>
               <span>{exp.location}</span>
               {exp.skills && exp.skills.length > 0 && (
                 <>
-                  <span>•</span>
-                  <span className="text-foreground/60">{exp.skills.join(", ")}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-foreground/70">{exp.skills.join(", ")}</span>
                 </>
               )}
             </div>
 
-            {/* Nested Roles Timeline (Line at 5px offset) */}
-            <div className="space-y-5 pl-4 border-l border-primary/20 ml-[5px]">
+            {/* Nested Roles Timeline */}
+            <div className="space-y-4 pl-5 border-l border-border/70 ml-1">
               {exp.roles.map((role, idx) => (
                 <div key={idx} className="relative">
-                  {/* Timeline bullet dot (Centered exactly at 5px offset) */}
-                  <div className="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-primary border-2 border-background" />
+                  {/* Timeline bullet dot */}
+                  <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-primary ring-4 ring-background" />
 
                   {/* Role Title and Duration */}
-                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mb-1.5">
-                    <span className="text-sm font-semibold text-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mb-1">
+                    <span className="text-sm font-medium text-foreground">
                       {role.title}
                     </span>
-                    <span className="text-[11px] text-muted-foreground font-medium">
+                    <span className="text-xs text-muted-foreground tabular-nums">
                       {role.duration}
                     </span>
                   </div>
 
                   {/* Role Description Points */}
                   {role.description && role.description.length > 0 && (
-                    <ul className="space-y-1.5 pl-4 list-disc text-sm text-foreground/70 leading-relaxed font-normal">
+                    <ul className="space-y-1 pl-4 list-disc text-sm text-foreground/70 leading-relaxed">
                       {role.description.map((item, i) => (
-                        <li key={i} className="marker:text-primary/75">
+                        <li key={i} className="marker:text-muted-foreground">
                           {item}
                         </li>
                       ))}
@@ -75,6 +74,6 @@ export function ExperienceCard() {
           </div>
         ))}
       </div>
-    </article>
+    </section>
   );
 }

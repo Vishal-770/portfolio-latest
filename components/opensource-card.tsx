@@ -3,26 +3,47 @@
 import { GitPullRequest } from "lucide-react";
 import { openSourceRepos } from "../constants/opensource";
 
-export function OpenSourceCard({ activeTab }: { activeTab?: string }) {
+export function OpenSourceCard({
+  activeTab,
+  searchQuery = "",
+}: {
+  activeTab?: string;
+  searchQuery?: string;
+}) {
+  const query = searchQuery.trim().toLowerCase();
+  const filteredRepos = query
+    ? openSourceRepos.filter(
+        (repo) =>
+          repo.name.toLowerCase().includes(query) ||
+          repo.description.toLowerCase().includes(query) ||
+          repo.tags.some((tag) => tag.toLowerCase().includes(query)) ||
+          repo.prs.some((pr) => pr.title.toLowerCase().includes(query))
+      )
+    : openSourceRepos;
+
+  if (query && filteredRepos.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="py-2">
+    <section>
       {/* Section header */}
       <div className="flex items-center justify-between mb-1">
         <h2 className="text-base font-semibold text-foreground">
           Open Source Contributions
         </h2>
-        <span className="text-xs text-muted-foreground">
-          {openSourceRepos.length} repositories
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {filteredRepos.length} repositories
         </span>
       </div>
-      <div className="h-px bg-border/40 mb-1" />
+      <div className="h-px bg-border/50 mb-1" />
 
       {/* Repo list */}
       <div>
-        {openSourceRepos.map((repo) => (
+        {filteredRepos.map((repo) => (
           <div
             key={repo.id}
-            className="group py-4 border-b border-border/40 last:border-0 transition-colors duration-150"
+            className="group py-4 border-b border-border/50 last:border-0 transition-colors duration-150"
           >
             {/* URL breadcrumb */}
             <p className="text-xs text-muted-foreground mb-1 truncate">
@@ -34,7 +55,7 @@ export function OpenSourceCard({ activeTab }: { activeTab?: string }) {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block text-[15px] font-normal text-primary hover:underline underline-offset-2 decoration-primary/50 mb-1.5 leading-snug"
+              className="inline-block text-[15px] font-medium text-primary hover:underline underline-offset-2 decoration-primary/50 mb-1.5 leading-snug"
             >
               {repo.name}
             </a>
@@ -54,8 +75,11 @@ export function OpenSourceCard({ activeTab }: { activeTab?: string }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs text-primary/90 hover:text-primary hover:underline underline-offset-2 w-fit"
                 >
-                  <GitPullRequest className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                  <span className="font-medium">#{pr.number}</span>
+                  <GitPullRequest
+                    className="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                    strokeWidth={1.5}
+                  />
+                  <span className="font-medium tabular-nums">#{pr.number}</span>
                   <span className="text-foreground/70">{pr.title}</span>
                 </a>
               ))}
@@ -66,7 +90,7 @@ export function OpenSourceCard({ activeTab }: { activeTab?: string }) {
               {repo.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-[11px] text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-sm"
+                  className="text-xs text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-sm"
                 >
                   {tag}
                 </span>
@@ -75,6 +99,6 @@ export function OpenSourceCard({ activeTab }: { activeTab?: string }) {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

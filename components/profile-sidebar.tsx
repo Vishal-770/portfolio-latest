@@ -2,12 +2,12 @@ import {
   Github,
   Linkedin,
   Twitter,
-  Code2,
   MapPin,
   Mail,
-  ChevronRight,
 } from "lucide-react";
 import { mail, socialLinks } from "@/constants/user_details";
+import { projects } from "@/constants/projects";
+import { openSourceRepos } from "@/constants/opensource";
 import Image from "next/image";
 import { Map } from "@/components/ui/map";
 
@@ -27,9 +27,9 @@ const GFGIcon = () => (
 
 export function ProfileSidebar() {
   return (
-    <div className="space-y-4 sm:space-y-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto scrollbar-hide lg:pb-6">
+    <div className="space-y-6 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto scrollbar-hide lg:border-l lg:border-border/50 lg:pl-6 lg:pb-6">
       {/* Chennai Map Widget */}
-      <div className="rounded-xl overflow-hidden shadow-xs h-36">
+      <div className="rounded-xl overflow-hidden border border-border/60 h-36">
         <Map
           center={[80.2707, 13.0827]}
           zoom={11}
@@ -37,45 +37,45 @@ export function ProfileSidebar() {
       </div>
 
       {/* Profile Card */}
-      <div className="py-2">
+      <div className="space-y-4">
         {/* Profile Image */}
-        <div className="mb-4 sm:mb-5 flex justify-center">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 bg-linear-to-br from-primary/70 to-accent/50 rounded-full flex items-center justify-center shadow-md">
+        <div className="flex justify-center">
+          <div className="w-20 h-20 rounded-full border border-border/60 bg-muted overflow-hidden flex items-center justify-center">
             <Image
               src="/image.png"
-              alt="Profile Image"
-              width={96}
-              height={96}
-              className="rounded-full"
+              alt="Vishal Prabhu"
+              width={80}
+              height={80}
+              className="rounded-full object-cover"
             />
           </div>
         </div>
 
-        {/* Name and Title */}
-        <h2 className="text-base font-bold text-foreground text-center mb-3 sm:mb-4">
+        {/* Name */}
+        <h2 className="text-base font-semibold text-foreground text-center">
           Vishal Prabhu
         </h2>
 
         {/* Divider */}
-        <div className="h-px bg-border/30 mb-3 sm:mb-4"></div>
+        <div className="h-px bg-border/50" />
 
         {/* Contact info */}
-        <div className="space-y-2.5 sm:space-y-3 mb-3 sm:mb-4">
-          <div className="flex items-center gap-2 sm:gap-3 text-xs text-foreground/70">
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
             <MapPin
-              className="w-4 h-4 text-primary/60 shrink-0"
-              strokeWidth={2}
+              className="w-4 h-4 text-muted-foreground shrink-0"
+              strokeWidth={1.5}
             />
             <span>Chennai, India</span>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3 text-xs text-foreground/70">
+          <div className="flex items-center gap-2.5 text-xs text-muted-foreground">
             <Mail
-              className="w-4 h-4 text-primary/60 shrink-0"
-              strokeWidth={2}
+              className="w-4 h-4 text-muted-foreground shrink-0"
+              strokeWidth={1.5}
             />
             <a
               href="mailto:vishalwebdev07@gmail.com"
-              className="text-primary hover:underline hover:text-primary/80 transition-colors truncate"
+              className="text-primary hover:underline transition-colors duration-150 truncate"
             >
               {mail}
             </a>
@@ -83,117 +83,124 @@ export function ProfileSidebar() {
         </div>
 
         {/* Divider */}
-        <div className="h-px bg-border/30 mb-3 sm:mb-4"></div>
+        <div className="h-px bg-border/50" />
 
         {/* Social Links */}
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-2 sm:mb-3">
-          Connect
-        </p>
-        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-          <a
-            href={socialLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-foreground hover:bg-[#333]/20 dark:hover:bg-[#f0f6fc]/10 transition-all duration-200"
-            aria-label="GitHub"
-            title="GitHub"
-          >
-            <Github className="w-4 h-4" strokeWidth={2} />
-          </a>
-          <a
-            href={socialLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-all duration-200"
-            aria-label="LinkedIn"
-            title="LinkedIn"
-          >
-            <Linkedin className="w-4 h-4" strokeWidth={2} />
-          </a>
-          <a
-            href={socialLinks.twitter}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-foreground hover:bg-foreground/10 transition-all duration-200"
-            aria-label="Twitter"
-            title="Twitter / X"
-          >
-            <Twitter className="w-4 h-4" strokeWidth={2} />
-          </a>
-          <a
-            href={socialLinks.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-[#FFA116] hover:bg-[#FFA116]/10 transition-all duration-200"
-            aria-label="LeetCode"
-            title="LeetCode"
-          >
-            <LeetCodeIcon />
-          </a>
-          <a
-            href={socialLinks.geeks_forgeeks}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-[#2F8D46] hover:bg-[#2F8D46]/10 transition-all duration-200"
-            aria-label="GeeksForGeeks"
-            title="GeeksForGeeks"
-          >
-            <GFGIcon />
-          </a>
-          <a
-            href={socialLinks.mail}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-foreground hover:text-red-500 hover:bg-red-500/10 transition-all duration-200"
-            aria-label="Email"
-            title="Email"
-          >
-            <Mail className="w-4 h-4" strokeWidth={2} />
-          </a>
+        <div>
+          <p className="text-xs font-medium text-muted-foreground mb-2.5">
+            Connect
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <Github className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href={socialLinks.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <Linkedin className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href={socialLinks.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="Twitter"
+              title="Twitter / X"
+            >
+              <Twitter className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+            <a
+              href={socialLinks.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="LeetCode"
+              title="LeetCode"
+            >
+              <LeetCodeIcon />
+            </a>
+            <a
+              href={socialLinks.geeks_forgeeks}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="GeeksForGeeks"
+              title="GeeksForGeeks"
+            >
+              <GFGIcon />
+            </a>
+            <a
+              href={socialLinks.mail}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-150"
+              aria-label="Email"
+              title="Email"
+            >
+              <Mail className="w-4 h-4" strokeWidth={1.5} />
+            </a>
+          </div>
         </div>
 
         {/* Divider */}
-        <div className="h-px bg-border/30 mb-3 sm:mb-4"></div>
+        <div className="h-px bg-border/50" />
 
         {/* Quick Facts */}
-        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-2 sm:mb-3">
-          Quick Facts
-        </p>
-        <div className="space-y-2 sm:space-y-3 text-xs">
-          <div className="flex justify-between items-start gap-2">
-            <span className="text-foreground/60">Currently Learning</span>
-            <span className="font-medium text-foreground text-right">
-              Rust & System Design
-            </span>
-          </div>
-          <div className="flex justify-between items-start gap-2">
-            <span className="text-foreground/60">Favorite Language</span>
-            <span className="font-medium text-foreground text-right">Rust</span>
-          </div>
-          <div className="flex justify-between items-start gap-2">
-            <span className="text-foreground/60">Favorite Stack</span>
-            <span className="font-medium text-foreground text-right">
-              Rust + Next.js
-            </span>
+        <div>
+          <p className="text-xs font-medium text-muted-foreground mb-2.5">
+            Quick facts
+          </p>
+          <div className="space-y-2.5 text-xs">
+            <div className="flex justify-between items-start gap-2">
+              <span className="text-muted-foreground">Currently learning</span>
+              <span className="font-medium text-foreground text-right">
+                Rust & System Design
+              </span>
+            </div>
+            <div className="flex justify-between items-start gap-2">
+              <span className="text-muted-foreground">Favorite language</span>
+              <span className="font-medium text-foreground text-right">Rust</span>
+            </div>
+            <div className="flex justify-between items-start gap-2">
+              <span className="text-muted-foreground">Favorite stack</span>
+              <span className="font-medium text-foreground text-right">
+                Rust + Next.js
+              </span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Stats Card */}
-      <div className="py-2">
-        <p className="text-xs font-semibold text-foreground/70 mb-3 sm:mb-4 uppercase tracking-widest">
-          Portfolio Overview
-        </p>
-        <div className="space-y-2 sm:space-y-2.5 text-xs">
-          <div className="flex justify-between items-center pb-2">
-            <span className="text-foreground/60">Total Projects</span>
-            <span className="font-bold text-foreground">14+</span>
-          </div>
-          <div className="flex justify-between items-center pb-2">
-            <span className="text-foreground/60">Technologies</span>
-            <span className="font-bold text-foreground">25+</span>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-foreground/60">Experience</span>
-            <span className="font-bold text-foreground">2+ yrs</span>
+        {/* Divider */}
+        <div className="h-px bg-border/50" />
+
+        {/* Stats */}
+        <div>
+          <p className="text-xs font-medium text-muted-foreground mb-2.5">
+            Portfolio overview
+          </p>
+          <div className="space-y-2.5 text-xs tabular-nums">
+            <div className="flex justify-between items-center">
+              <span className="text-muted-foreground">Projects</span>
+              <span className="font-semibold text-foreground">{projects.length}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-muted-foreground">Open-source repos</span>
+              <span className="font-semibold text-foreground">{openSourceRepos.length}</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-muted-foreground">Experience</span>
+              <span className="font-semibold text-foreground">2+ yrs</span>
+            </div>
           </div>
         </div>
       </div>
